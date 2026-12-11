@@ -1,0 +1,13 @@
+split,class,boxes,small,medium,large,median_side_px
+train,bee,8676,409,7106,1161,60.8
+train,bumblebee,237,1,186,50,71.8
+train,hoverfly,1753,1006,723,24,29.7
+train,moth,217,0,27,190,154.1
+valid,bee,892,19,813,60,58.8
+valid,bumblebee,31,0,19,12,79.0
+valid,hoverfly,149,11,135,3,46.0
+valid,moth,58,0,21,37,100.2
+test,bee,6300,1760,4038,502,40.5
+test,bumblebee,231,38,135,58,67.7
+test,hoverfly,888,471,411,6,30.0
+test,moth,48,0,13,35,143.7

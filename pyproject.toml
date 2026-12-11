@@ -1,0 +1,68 @@
+[project]
+name = "buzzset-kit"
+version = "1.0.0"
+description = "BuzzSet kit"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy",
+    "pycocotools",
+    "pillow",
+    "tqdm",
+    "pyyaml",
+    "ipykernel",
+    "pip",
+    "matplotlib",
+    "scipy",
+    "opencv-python"
+]
+
+
+[project.optional-dependencies]
+inference  = [
+    "torch>=2.9,<2.10",
+    "torchvision>=0.24,<0.25",
+    "sahi>=0.11.36,<0.12",       # sahi >= 0.12 breaks the RF-DETR SAHI wrapper (wrong detections, no error)
+    "rfdetr>=1.6.5,<1.7",        # version the released RF-DETR checkpoints were trained with
+    "ultralytics>=8.4.70,<8.5",
+]
+train      = [
+    "buzzset-kit[inference]",
+    "rfdetr[train]>=1.6.5,<1.7",  # RF-DETR training (PyTorch Lightning, albumentations, ...)
+    "tensorboard>=2.13",          # RF-DETR logs to TensorBoard by default
+    "cloudpickle>=3.1.1",         # Ultralytics multi-GPU (DDP)
+]
+
+[project.scripts]
+# data tools
+buzzset-convert_to    = "buzzset_kit.tools.convert_to:run"
+buzzset-tile          = "buzzset_kit.tools.tile:run"
+buzzset-stats         = "buzzset_kit.benchmark.dataset_stats:run"
+# evaluation
+buzzset-eval          = "buzzset_kit.evaluation.coco_map:run"
+# technical validation
+buzzset-train         = "buzzset_kit.benchmark.train:run"
+buzzset-predict       = "buzzset_kit.benchmark.predict:run"
+buzzset-tables        = "buzzset_kit.benchmark.make_tables:run"
+# annotation
+buzzset-annotate      = "buzzset_kit.annotation.annotate_frames:main"
+buzzset-agreement     = "buzzset_kit.annotation.annotation_agreement:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/buzzset_kit"]
+
+# CUDA 12.6 builds of torch run on NVIDIA drivers >= 525; PyPI's default build needs a much newer driver.
+# macOS keeps the PyPI build (CPU / MPS).
+[tool.uv.sources]
+torch       = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

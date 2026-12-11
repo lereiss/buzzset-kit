@@ -1,0 +1,71 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the BuzzSet dataset as below."
+title: "BuzzSet kit: annotation, conversion and benchmark tools for the BuzzSet dataset paper"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/lereiss/buzzset-kit"
+abstract: "The kit provides:
+- the annotation tool `buzzset-annotate` and the annotation guide
+- scripts to reproduce the Technical Validation of the paper: annotation comparison, SAHI inference, evaluation and tables, plus optional tiling and retraining
+- a conversion script, `buzzset-convert_to`, which converts the multiframe dataset into a standard single-frame dataset (COCO, YOLO or RF-DETR)"
+keywords:
+  - pollinators
+  - insect monitoring
+  - object detection
+  - dataset
+  - RF-DETR
+  - YOLO
+authors:
+  - family-names: "Reißner"
+    given-names: "Lennart"
+    orcid: "https://orcid.org/0009-0009-4053-0069"
+    affiliation: "University of Bonn"
+references:
+  - type: data
+    title: "BuzzSet"
+    authors:
+      - family-names: "Reißner"
+        given-names: "Lennart"
+        orcid: "https://orcid.org/0009-0009-4053-0069"
+        affiliation: "University of Bonn"
+      - family-names: "Elbassiouny"
+        given-names: "Mohamed"
+        orcid: "https://orcid.org/0000-0001-7679-0131"
+        affiliation: "University of Bonn"
+      - family-names: "Emam"
+        given-names: "Ahmed"
+        orcid: "https://orcid.org/0009-0001-8371-3414"
+        affiliation: "IBM/University of Bonn"
+      - family-names: "Miller"
+        given-names: "Julius"
+        affiliation: "University of Bonn"
+      - family-names: "Donworth"
+        given-names: "Patrick"
+        orcid: "https://orcid.org/0009-0009-0047-1842"
+        affiliation: "University of Bonn"
+      - family-names: "Wolff"
+        name-particle: "von"
+        given-names: "Elisabeth"
+        orcid: "https://orcid.org/0009-0005-1729-5305"
+        affiliation: "University of Bonn"
+      - family-names: "Seidel"
+        given-names: "Sabine J."
+        orcid: "https://orcid.org/0000-0003-3283-8361"
+        affiliation: "BOKU University"
+      - family-names: "Mayr"
+        given-names: "Antonia Veronika"
+        orcid: "https://orcid.org/0000-0001-6581-7490"
+        affiliation: "University of Bonn"
+      - family-names: "Roscher"
+        given-names: "Ribana"
+        orcid: "https://orcid.org/0000-0003-0094-6210"
+        affiliation: "University of Bonn"
+    doi: "10.60507/FK2/DPWMV5"
+  - type: software
+    title: "BuzzSet baseline model checkpoints"
+    authors:
+      - family-names: "Reißner"
+        given-names: "Lennart"
+        orcid: "https://orcid.org/0009-0009-4053-0069"
+    url: "https://uni-bonn.sciebo.de/s/KRExkxfJ34STGjE"
+

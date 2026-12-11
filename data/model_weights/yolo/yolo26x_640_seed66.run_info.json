@@ -1,0 +1,37 @@
+{
+  "python": "3.14.2",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "gpus": 8,
+  "packages": {
+    "buzzset-kit": "0.1.0",
+    "rfdetr": "1.6.5.post2",
+    "ultralytics": "8.4.226",
+    "sahi": "0.11.36",
+    "torch": "2.9.1+cu126",
+    "torchvision": "0.24.1+cu126",
+    "pycocotools": "2.0.11",
+    "numpy": "2.5.5"
+  },
+  "task": "train",
+  "framework": "yolo",
+  "config_file": "configs/training/yolo/seed66.yaml",
+  "config": {
+    "model": "yolo26x.pt",
+    "pretrained": true,
+    "epochs": 100,
+    "imgsz": 640,
+    "batch": 24,
+    "workers": 16,
+    "optimizer": "AdamW",
+    "lr0": 1e-05,
+    "patience": 20,
+    "seed": 66
+  },
+  "dataset_dir": "tiled_640_yolo",
+  "hours_total": 0.73,
+  "batch_per_gpu": 24,
+  "effective_batch": 192,
+  "batch_configured": 192,
+  "batch_used": 192,
+  "device": "0,1,2,3,4,5,6,7"
+}

@@ -1,0 +1,41 @@
+{
+  "python": "3.14.2",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "gpus": [
+    "NVIDIA A100-PCIE-40GB"
+  ],
+  "packages": {
+    "buzzset-kit": "0.1.0",
+    "rfdetr": "1.6.5.post2",
+    "ultralytics": "8.4.226",
+    "sahi": "0.11.36",
+    "torch": "2.9.1+cu126",
+    "torchvision": "0.24.1+cu126",
+    "pycocotools": "2.0.11",
+    "numpy": "2.5.5"
+  },
+  "task": "predict",
+  "annotation_file": "annotations/test.json",
+  "n_images": 4763,
+  "n_predictions": 19011,
+  "seconds_total": 949.59,
+  "seconds_per_image": 0.1994,
+  "split": "test",
+  "seed": 66,
+  "weights": "data/model_weights/yolo/yolo26x_640_seed66.pt",
+  "device": "cuda",
+  "config": {
+    "name": "yolo26x",
+    "framework": "yolo",
+    "conf_threshold": 0.1,
+    "slice_size": 640,
+    "overlap": 0.2,
+    "sahi": true,
+    "weights": {
+      "0": "yolo/yolo26x_640_seed0.pt",
+      "42": "yolo/yolo26x_640_seed42.pt",
+      "66": "yolo/yolo26x_640_seed66.pt"
+    }
+  },
+  "config_file": "configs/eval/yolo26x.yaml"
+}

@@ -1,0 +1,33 @@
+# RF-DETR Large on 640 px tiles (buzzset-tile --tile 640), DDP on all visible GPUs (A100 40 GB), from the COCO checkpoint.
+# buzzset-train --config configs/training/rfdetr/seed66.yaml --data work/tiled_640_rfdetr --output work/runs/rfdetr_large_seed66
+
+resolution: 640
+epochs: 100
+batch_size: 24               # per GPU
+grad_accum_steps: 1          
+lr: 1.0e-05
+early_stopping: true
+early_stopping_patience: 20  
+early_stopping_use_ema: true
+num_workers: 16
+seed: 66
+aug_config:
+  Affine:
+    p: 0.5
+    rotate: !!python/tuple [-15, 15]
+    scale: !!python/tuple [0.8, 1.2]
+    shear: !!python/tuple [-5, 5]
+    translate_percent: !!python/tuple [-0.1, 0.1]
+  ColorJitter:
+    brightness: 0.2
+    contrast: 0.2
+    hue: 0.1
+    p: 0.5
+    saturation: 0.2
+  HorizontalFlip:
+    p: 0.5
+  Rotate:
+    limit: 45
+    p: 0.5
+  VerticalFlip:
+    p: 0.5

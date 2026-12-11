@@ -1,0 +1,15 @@
+Confusion matrix of double annotation (matched pairs, IoU >= 0.50)
+A: .../annotations/valid.json
+B: data/second_annotation_validation_set.json
+
+matched pairs      : 1096
+A-only / B-only    : 34 / 8
+observed agreement : 99.6%
+Cohen's kappa      : 0.989
+
+             B:bee  B:bumblebee  B:hoverfly  B:moth  Total
+A:bee          880            0           2       0    882
+A:bumblebee      0           31           0       0     31
+A:hoverfly       0            0         125       0    125
+A:moth           1            0           1      56     58
+Total          881           31         128      56   1096

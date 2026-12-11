@@ -1,0 +1,119 @@
+{
+  "train": {
+    "videos": 77,
+    "frames": 31650,
+    "keyframes": 5275,
+    "empty_keyframes": 0,
+    "boxes": 10883,
+    "boxes_per_keyframe_mean": 2.063127962085308,
+    "boxes_per_keyframe_max": 8,
+    "per_class": {
+      "bee": {
+        "boxes": 8676,
+        "small": 409,
+        "medium": 7106,
+        "large": 1161,
+        "median_side_px": 60.8276253029822
+      },
+      "bumblebee": {
+        "boxes": 237,
+        "small": 1,
+        "medium": 186,
+        "large": 50,
+        "median_side_px": 71.77743377970545
+      },
+      "hoverfly": {
+        "boxes": 1753,
+        "small": 1006,
+        "medium": 723,
+        "large": 24,
+        "median_side_px": 29.698484809834994
+      },
+      "moth": {
+        "boxes": 217,
+        "small": 0,
+        "medium": 27,
+        "large": 190,
+        "median_side_px": 154.14279094398154
+      }
+    }
+  },
+  "valid": {
+    "videos": 21,
+    "frames": 5592,
+    "keyframes": 932,
+    "empty_keyframes": 1,
+    "boxes": 1130,
+    "boxes_per_keyframe_mean": 1.2124463519313304,
+    "boxes_per_keyframe_max": 5,
+    "per_class": {
+      "bee": {
+        "boxes": 892,
+        "small": 19,
+        "medium": 813,
+        "large": 60,
+        "median_side_px": 58.838740642069055
+      },
+      "bumblebee": {
+        "boxes": 31,
+        "small": 0,
+        "medium": 19,
+        "large": 12,
+        "median_side_px": 78.9746794865291
+      },
+      "hoverfly": {
+        "boxes": 149,
+        "small": 11,
+        "medium": 135,
+        "large": 3,
+        "median_side_px": 45.95650117230423
+      },
+      "moth": {
+        "boxes": 58,
+        "small": 0,
+        "medium": 21,
+        "large": 37,
+        "median_side_px": 100.1742972156429
+      }
+    }
+  },
+  "test": {
+    "videos": 53,
+    "frames": 28578,
+    "keyframes": 4763,
+    "empty_keyframes": 0,
+    "boxes": 7467,
+    "boxes_per_keyframe_mean": 1.5677094268318288,
+    "boxes_per_keyframe_max": 11,
+    "per_class": {
+      "bee": {
+        "boxes": 6300,
+        "small": 1760,
+        "medium": 4038,
+        "large": 502,
+        "median_side_px": 40.47221268969612
+      },
+      "bumblebee": {
+        "boxes": 231,
+        "small": 38,
+        "medium": 135,
+        "large": 58,
+        "median_side_px": 67.7347768875044
+      },
+      "hoverfly": {
+        "boxes": 888,
+        "small": 471,
+        "medium": 411,
+        "large": 6,
+        "median_side_px": 29.99166435056495
+      },
+      "moth": {
+        "boxes": 48,
+        "small": 0,
+        "medium": 13,
+        "large": 35,
+        "median_side_px": 143.7460130053147
+      }
+    }
+  }
+}

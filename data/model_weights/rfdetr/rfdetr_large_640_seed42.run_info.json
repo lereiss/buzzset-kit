@@ -1,0 +1,72 @@
+{
+  "python": "3.14.2",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "gpus": 8,
+  "packages": {
+    "buzzset-kit": "0.1.0",
+    "rfdetr": "1.6.5.post2",
+    "ultralytics": "8.4.226",
+    "sahi": "0.11.36",
+    "torch": "2.9.1+cu126",
+    "torchvision": "0.24.1+cu126",
+    "pycocotools": "2.0.11",
+    "numpy": "2.5.5"
+  },
+  "task": "train",
+  "framework": "rfdetr",
+  "config_file": "configs/training/rfdetr/seed42.yaml",
+  "config": {
+    "resolution": 640,
+    "epochs": 100,
+    "batch_size": 24,
+    "grad_accum_steps": 1,
+    "lr": 1e-05,
+    "early_stopping": true,
+    "early_stopping_patience": 20,
+    "early_stopping_use_ema": true,
+    "num_workers": 16,
+    "seed": 42,
+    "aug_config": {
+      "Affine": {
+        "p": 0.5,
+        "rotate": [
+          -15,
+          15
+        ],
+        "scale": [
+          0.8,
+          1.2
+        ],
+        "shear": [
+          -5,
+          5
+        ],
+        "translate_percent": [
+          -0.1,
+          0.1
+        ]
+      },
+      "ColorJitter": {
+        "brightness": 0.2,
+        "contrast": 0.2,
+        "hue": 0.1,
+        "p": 0.5,
+        "saturation": 0.2
+      },
+      "HorizontalFlip": {
+        "p": 0.5
+      },
+      "Rotate": {
+        "limit": 45,
+        "p": 0.5
+      },
+      "VerticalFlip": {
+        "p": 0.5
+      }
+    }
+  },
+  "dataset_dir": "tiled_640_rfdetr",
+  "hours_total": 2.1,
+  "batch_per_gpu": 24,
+  "effective_batch": 192
+}

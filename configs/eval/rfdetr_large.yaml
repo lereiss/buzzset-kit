@@ -1,0 +1,16 @@
+# SAHI inference settings (RF-DETR Large, 640 px, 3 seeds).
+# Used by:  buzzset-predict --config configs/eval/rfdetr_large.yaml ...
+name: rfdetr_large
+framework: rfdetr
+model: RFDETRLarge
+resolution: 640          
+conf_threshold: 0.2
+slice_size: 640          
+overlap: 0.2
+sahi: true               
+
+# seed -> checkpoint, relative to data/model_weights/ (or absolute); downloaded from Sciebo if missing
+weights:
+  0:  rfdetr/rfdetr_large_640_seed0.pth
+  42: rfdetr/rfdetr_large_640_seed42.pth
+  66: rfdetr/rfdetr_large_640_seed66.pth

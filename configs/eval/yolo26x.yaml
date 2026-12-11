@@ -1,0 +1,13 @@
+# SAHI inference settings (YOLO26x, 640 px, 3 seeds).
+# Used by:  buzzset-predict --config configs/eval/yolo26x.yaml ...
+name: yolo26x
+framework: yolo
+conf_threshold: 0.1
+slice_size: 640          
+overlap: 0.2
+sahi: true               
+
+weights:
+  0:  yolo/yolo26x_640_seed0.pt
+  42: yolo/yolo26x_640_seed42.pt
+  66: yolo/yolo26x_640_seed66.pt

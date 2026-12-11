@@ -1,0 +1,13 @@
+# YOLO26x on 640 px tiles (buzzset-tile --tile 640), DDP on all visible GPUs (A100 40 GB), from the COCO checkpoint.
+# buzzset-train --config configs/training/yolo/seed0.yaml --data work/tiled_640_yolo --output work/runs/yolo26x_seed0
+
+model: yolo26x.pt            # COCO checkpoint
+pretrained: true
+epochs: 100
+imgsz: 640
+batch: 24                    # per GPU
+workers: 16
+optimizer: AdamW
+lr0: 1.0e-05
+patience: 20
+seed: 0
